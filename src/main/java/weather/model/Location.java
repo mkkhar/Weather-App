@@ -1,4 +1,3 @@
 package weather.model;
 
-public class Location {
-}
+public record Location(String city, String lat, String lon) {}

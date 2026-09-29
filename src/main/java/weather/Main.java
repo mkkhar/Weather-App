@@ -1,5 +1,7 @@
 package weather;
 
+import weather.model.Location;
+
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -14,20 +16,22 @@ import static java.lang.IO.println;
 // This class intentionally contains several responsibilities.
 // Refactor it into the required model, provider, service, and CLI packages.
 record TargetLocation(String city, String lat, String lon) {}
-
+//For Manasvi: I changed this record for Location.java record since this is where
+//it's required in project description
 public class Main {
 
     public static void main(String[] args) {
         println("🌤️ Initializing Real-Time Multi-City Weather Service...");
 
-        List<TargetLocation> locations = List.of(
-                new TargetLocation("Chicago", "41.85", "-87.65"),
-                new TargetLocation("Los Angeles", "34.05", "-118.24"),
-                new TargetLocation("New York", "40.71", "-74.01")
+        //Mika: im thinking maybe this should be in weatherdata.java
+        List<Location> locations = List.of(
+                new Location("Chicago", "41.85", "-87.65"),
+                new Location("Los Angeles", "34.05", "-118.24"),
+                new Location("New York", "40.71", "-74.01")
         );
 
         try (HttpClient client = HttpClient.newHttpClient()) {
-            for (TargetLocation target : locations) {
+            for (Location target : locations) {
                 String url = "https://api.open-meteo.com/v1/forecast?latitude=" + target.lat()
                         + "&longitude=" + target.lon()
                         + "&current=temperature_2m&temperature_unit=fahrenheit";
