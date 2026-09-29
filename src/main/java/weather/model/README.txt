@@ -1,3 +1,10 @@
-This directory is required by the project specification.
+# Files:
+- 'Location.java' - record
+- 'WeatherData.java' - class
 
-create the appropriate Java classes here as you refactor the starter application.
+Location.java:
+    String city, String lat, String lon
+
+WeatherData.java:
+    WeatherData(); - constructor (default locations: Chicago, Los Angeles, New York
+    addLocation (Location name); - adds location to the list of saved locations
