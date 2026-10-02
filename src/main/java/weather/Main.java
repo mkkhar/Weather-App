@@ -1,6 +1,9 @@
 package weather;
 
 import weather.model.Location;
+import weather.model.WeatherData;
+import weather.provider.OpenMeteoWeatherProvider;
+import weather.provider.WeatherDataProvider;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,7 +18,9 @@ import static java.lang.IO.println;
 // STARTER CODE:
 // This class intentionally contains several responsibilities.
 // Refactor it into the required model, provider, service, and CLI packages.
-record TargetLocation(String city, String lat, String lon) {}
+
+//record TargetLocation(String city, String lat, String lon) {}
+
 //For Manasvi: I changed this record for Location.java record since this is where
 //it's required in project description
 public class Main {
@@ -23,14 +28,22 @@ public class Main {
     public static void main(String[] args) {
         println("🌤️ Initializing Real-Time Multi-City Weather Service...");
 
-        //Mika: im thinking maybe this should be in weatherdata.java
-        List<Location> locations = List.of(
-                new Location("Chicago", "41.85", "-87.65"),
-                new Location("Los Angeles", "34.05", "-118.24"),
-                new Location("New York", "40.71", "-74.01")
-        );
+        //Mika: commented out starter code to try my class implementation
+        //List<Location> locations = List.of(
+        //        new Location("Chicago", "41.85", "-87.65"),
+        //        new Location("Los Angeles", "34.05", "-118.24"),
+        //        new Location("New York", "40.71", "-74.01")
+        //);
+        WeatherData locations = new WeatherData();
 
-        try (HttpClient client = HttpClient.newHttpClient()) {
+        OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
+
+        WeatherDataProvider data = new WeatherDataProvider(response);
+
+        //should have (List <Location>) passed in the class
+        //The next code is added to open meteo weather provider
+
+        /*try (HttpClient client = HttpClient.newHttpClient()) {
             for (Location target : locations) {
                 String url = "https://api.open-meteo.com/v1/forecast?latitude=" + target.lat()
                         + "&longitude=" + target.lon()
@@ -55,6 +68,7 @@ public class Main {
         } catch (Exception e) {
             println("❌ Operational Error: " + e.getMessage());
         }
+         */
     }
 
     static double parseTemperature(String json) {

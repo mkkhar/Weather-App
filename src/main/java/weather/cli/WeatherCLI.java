@@ -2,7 +2,22 @@ package weather.cli;
 
 
 public class WeatherCLI {
-    public String help() {
+
+    public WeatherCLI(String[] input) {
+        switch (input[0]) {
+            case "help": help();
+            case "locations": locations();
+            case "current": current(input[1]);
+            case "compare": compare(input[1], input[2]);
+            case "summary": summary(input[1]);
+            case "quit": quit();
+            default: wrongCommand();
+        }
+    }
+
+
+}
+    public void help() {
         String message = "help — Display the available commands and their syntax.\n" +
                 "locations — Display the locations currently known by the application. At minimum, support Chicago, Los\n" +
                 "Angeles, and New York.\n" +
@@ -12,35 +27,39 @@ public class WeatherCLI {
                 "temperature and the additional measurements your application supports.\n" +
                 "summary <location> — Produce a readable sentence or short paragraph summarizing current conditions.\n" +
                 "quit — Exit the application cleanly.";
-        return message;
+        System.out.println(message);
     }
 
 
-    public String locations() {
-
-
-    }
-
-
-    public String current (String location) {
+    public void locations() {
 
 
     }
 
 
-    public String compare (String location1, String location2) {
+    public void current (String location) {
 
 
     }
 
 
-    public String summary (String location) {
+    public void compare (String location1, String location2) {
 
 
     }
 
 
-    public String quit() {
+    public void summary (String location) {
 
+
+    }
+
+
+    public void quit() {
+
+
+    }
+
+    public void wrongCommand() {
 
     }
