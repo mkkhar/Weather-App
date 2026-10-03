@@ -1,8 +1,8 @@
 package weather.provider;
 
-public class WeatherDataProvider {
-    public WeatherDataProvider ( OpenMeteoWeatherProvider response) {
+import weather.model.Location;
+import weather.model.WeatherData;
 
-    }
-
+public interface WeatherDataProvider {
+        WeatherData getCurrentWeather(Location location);
 }

@@ -1,15 +1,10 @@
 package weather;
 
-import weather.model.Location;
 import weather.model.WeatherData;
 import weather.provider.OpenMeteoWeatherProvider;
 import weather.provider.WeatherDataProvider;
+import weather.service.WeatherService;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,11 +29,15 @@ public class Main {
         //        new Location("Los Angeles", "34.05", "-118.24"),
         //        new Location("New York", "40.71", "-74.01")
         //);
+
+        /* NOT STARTER just old code
         WeatherData locations = new WeatherData();
-
         OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
-
-        WeatherDataProvider data = new WeatherDataProvider(response);
+        WeatherDataProvider data = new WeatherDataProvider();
+        */
+        //need to update the OpenMeteoWeatherProvider for error to go away
+        WeatherDataProvider provider = new OpenMeteoWeatherProvider();
+        WeatherService service = new WeatherService(provider);
 
         //should have (List <Location>) passed in the class
         //The next code is added to open meteo weather provider
