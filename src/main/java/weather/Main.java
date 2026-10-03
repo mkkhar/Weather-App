@@ -36,8 +36,8 @@ public class Main {
         WeatherDataProvider data = new WeatherDataProvider();
         */
         //need to update the OpenMeteoWeatherProvider for error to go away
-        WeatherDataProvider provider = new OpenMeteoWeatherProvider();
-        WeatherService service = new WeatherService(provider);
+        //WeatherDataProvider provider = new OpenMeteoWeatherProvider();
+        //WeatherService service = new WeatherService(provider);
 
         //should have (List <Location>) passed in the class
         //The next code is added to open meteo weather provider
