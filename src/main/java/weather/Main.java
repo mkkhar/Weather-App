@@ -1,5 +1,7 @@
 package weather;
 
+import weather.cli.WeatherCLI;
+import weather.model.Location;
 import weather.model.WeatherData;
 import weather.provider.OpenMeteoWeatherProvider;
 import weather.provider.WeatherDataProvider;
@@ -30,15 +32,23 @@ public class Main {
         //        new Location("New York", "40.71", "-74.01")
         //);
 
-        /* NOT STARTER just old code
+        /* NOT STARTER just old code */
         WeatherData locations = new WeatherData();
+
         OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
-        WeatherDataProvider data = new WeatherDataProvider();
-        */
+
+        //WeatherDataProvider data = new WeatherDataProvider(response);
+        //WeatherDataProvider data = new WeatherDataProvider();
+
         //need to update the OpenMeteoWeatherProvider for error to go away
         //WeatherDataProvider provider = new OpenMeteoWeatherProvider();
         //WeatherService service = new WeatherService(provider);
 
+        WeatherCLI iface = new WeatherCLI();
+        int flag = 0;
+        while (flag != -1) {
+            flag = iface.getInput();
+        }
         //should have (List <Location>) passed in the class
         //The next code is added to open meteo weather provider
 

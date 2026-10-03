@@ -1,22 +1,51 @@
 package weather.cli;
 
 
+import weather.model.Location;
+import weather.model.WeatherData;
+
+import java.util.List;
+import java.util.Scanner;
+
 public class WeatherCLI {
 
-    public WeatherCLI(String[] input) {
-        switch (input[0]) {
-            case "help": help();
-            case "locations": locations();
-            case "current": current(input[1]);
-            case "compare": compare(input[1], input[2]);
-            case "summary": summary(input[1]);
-            case "quit": quit();
-            default: wrongCommand();
-        }
+    private WeatherData locData;
+
+    public WeatherCLI () {}
+    public WeatherCLI(WeatherData locats) {
+        this.locData = locats;
     }
 
+    public int getInput() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("weather> ");
+        String argv = scanner.nextLine();
+        String[] input = argv.split(" ");
+        switch (input[0]) {
+            case "help":
+                help();
+                break;
+            case "locations":
+                locations(this.locData);
+                break;
+            case "current":
+                current(input[1]);
+                break;
+            case "compare":
+                compare(input[1], input[2]);
+                break;
+            case "summary":
+                summary(input[1]);
+                break;
+            case "quit":
+                quit();
+                return -1;
+            default:
+                wrongCommand();
+        }
+        return 0;
+    }
 
-}
     public void help() {
         String message = "help — Display the available commands and their syntax.\n" +
                 "locations — Display the locations currently known by the application. At minimum, support Chicago, Los\n" +
@@ -31,25 +60,29 @@ public class WeatherCLI {
     }
 
 
-    public void locations() {
+    public void locations(WeatherData locats) {
+        List<Location> allLoc = locats.getList();
+        for (Location name : allLoc) {
+            System.out.println(name.city());
+        }
 
 
     }
 
 
-    public void current (String location) {
+    public void current(String location) {
 
 
     }
 
 
-    public void compare (String location1, String location2) {
+    public void compare(String location1, String location2) {
 
 
     }
 
 
-    public void summary (String location) {
+    public void summary(String location) {
 
 
     }
@@ -63,3 +96,4 @@ public class WeatherCLI {
     public void wrongCommand() {
 
     }
+}
