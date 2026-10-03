@@ -1,5 +1,6 @@
 package weather;
 
+import weather.cli.WeatherCLI;
 import weather.model.Location;
 import weather.model.WeatherData;
 import weather.provider.OpenMeteoWeatherProvider;
@@ -38,8 +39,13 @@ public class Main {
 
         OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
 
-        WeatherDataProvider data = new WeatherDataProvider(response);
+        //WeatherDataProvider data = new WeatherDataProvider(response);
 
+        WeatherCLI iface = new WeatherCLI();
+        int flag = 0;
+        while (flag != -1) {
+            flag = iface.getInput();
+        }
         //should have (List <Location>) passed in the class
         //The next code is added to open meteo weather provider
 
