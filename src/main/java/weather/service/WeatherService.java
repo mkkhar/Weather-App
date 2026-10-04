@@ -21,18 +21,59 @@ public class WeatherService {
         return locations;
     }
 
-    public Location findLocation(String name){
+    public Location findLocation(String city){
         for(Location loc : locations){
-            if(loc.city().equals(name)){
+            if(loc.city().equals(city)){
                 return loc;
             }
 
         }
-        throw new IllegalArgumentException("Error Unknown Location: " + name);
+        throw new IllegalArgumentException("Error Unknown Location: " + city);
     }
 
-    public WeatherData getCurrent(String name){
-        Location location = findLocation(name);
+    public WeatherData getCurrent(String city){
+        Location location = findLocation(city);
         return provider.getCurrentWeather(location);
+    }
+
+    public WeatherData strongestWind(){
+        WeatherData strongestWind = null;
+        for(Location loc : locations){
+            WeatherData data = provider.getCurrentWeather(loc);
+            if(strongestWind == null || data.windSpeed() > strongestWind.windSpeed()){
+                strongestWind = data;
+            }
+        }
+        return strongestWind;
+    }
+
+    public String summarize(String city){
+        WeatherData data = getCurrent(city);
+        return "The temperature in " + data.location().city() + " is "
+                + data.tempF() + " °F, but feels like "
+                + data.apparentTempF() + " °F. The humidity is "
+                + data.humidityPercent() + " % and the wind speed is "
+                + data.windSpeed() + " mph. Make sure to dress accordingly!";
+    }
+
+    public String compare(String cityA, String cityB){
+        WeatherData a = getCurrent(cityA);
+        WeatherData b = getCurrent(cityB);
+
+        String tempWarm;
+        if(a.tempF() > b.tempF()){
+            tempWarm = a.location().city() + " has a warmer temperature ";
+        } else if (a.tempF() < b.tempF()) {
+            tempWarm = b.location().city() + " has a warmer temperature ";
+        }else{
+            tempWarm = a.location().city() + " and " + b.location().city() + " have the same temperature.";
+        }
+
+        return "The temperature in " + a.location().city() + " is " + a.tempF() + " °F with "
+                + a.humidityPercent() + "% humidity and wind at "
+                + a.windSpeed() + " mph. "
+                + "The temperature in " + b.location().city() + " is " + b.tempF() + " °F with "
+                + b.humidityPercent() + "% humidity and wind at "
+                + b.windSpeed() + " mph. " + tempWarm;
     }
 }
