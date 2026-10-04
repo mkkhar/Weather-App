@@ -23,7 +23,17 @@ import static java.lang.IO.println;
 public class Main {
 
     public static void main(String[] args) {
-        println("🌤️ Initializing Real-Time Multi-City Weather Service...");
+
+        WeatherDataProvider provider = new OpenMeteoWeatherProvider();
+        WeatherService service = new WeatherService(provider);
+        //WeatherCLI cli = new WeatherCLI(service);
+        //cli.run();
+
+
+
+
+
+//        println("🌤️ Initializing Real-Time Multi-City Weather Service...");
 
         //Mika: commented out starter code to try my class implementation
         //List<Location> locations = List.of(
@@ -33,9 +43,9 @@ public class Main {
         //);
 
         /* NOT STARTER just old code */
-        WeatherData locations = new WeatherData();
-
-        OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
+//        WeatherData locations = new WeatherData();
+//
+//        OpenMeteoWeatherProvider response = new OpenMeteoWeatherProvider(locations.getList());
 
         //WeatherDataProvider data = new WeatherDataProvider(response);
         //WeatherDataProvider data = new WeatherDataProvider();
@@ -43,12 +53,12 @@ public class Main {
         //need to update the OpenMeteoWeatherProvider for error to go away
         //WeatherDataProvider provider = new OpenMeteoWeatherProvider();
         //WeatherService service = new WeatherService(provider);
-
-        WeatherCLI iface = new WeatherCLI();
-        int flag = 0;
-        while (flag != -1) {
-            flag = iface.getInput();
-        }
+//
+//        WeatherCLI iface = new WeatherCLI();
+//        int flag = 0;
+//        while (flag != -1) {
+//            flag = iface.getInput();
+//        }
         //should have (List <Location>) passed in the class
         //The next code is added to open meteo weather provider
 
@@ -80,28 +90,28 @@ public class Main {
          */
     }
 
-    static double parseTemperature(String json) {
-        Pattern pattern = Pattern.compile("\"temperature_2m\":\\s*([0-9.-]+)");
-        Matcher matcher = pattern.matcher(json);
-        if (matcher.find()) {
-            return Double.parseDouble(matcher.group(1));
-        }
-
-        // TODO: The final project must replace this silent fallback
-        // with an appropriate error-handling strategy.
-        return 72.0;
-    }
-
-    static void renderBar(String city, double temp) {
-        System.out.printf("%-15s | %5.1f°F [", city, temp);
-        int barLength = (int) Math.max(0, temp / 2);
-
-        for (int j = 0; j < barLength; j++) {
-            System.out.print("■");
-        }
-        for (int j = barLength; j < 40; j++) {
-            System.out.print(" ");
-        }
-        println("]");
-    }
+//    static double parseTemperature(String json) {
+//        Pattern pattern = Pattern.compile("\"temperature_2m\":\\s*([0-9.-]+)");
+//        Matcher matcher = pattern.matcher(json);
+//        if (matcher.find()) {
+//            return Double.parseDouble(matcher.group(1));
+//        }
+//
+//        // TODO: The final project must replace this silent fallback
+//        // with an appropriate error-handling strategy.
+//        return 72.0;
+//    }
+//
+//    static void renderBar(String city, double temp) {
+//        System.out.printf("%-15s | %5.1f°F [", city, temp);
+//        int barLength = (int) Math.max(0, temp / 2);
+//
+//        for (int j = 0; j < barLength; j++) {
+//            System.out.print("■");
+//        }
+//        for (int j = barLength; j < 40; j++) {
+//            System.out.print(" ");
+//        }
+//        println("]");
+//    }
 }

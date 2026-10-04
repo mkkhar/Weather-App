@@ -11,12 +11,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Starter test file.
- *
- * Final requirement: at least 8 meaningful JUnit test methods in this file.
- * Replace/remove this placeholder as you implement the project.
- */
 class WeatherServiceTest {
     private WeatherService service;
 
@@ -89,7 +83,7 @@ class WeatherServiceTest {
 
     @Test
     void compareSecondCityWarmer(){
-        String result = service.compare("New York", "Chiago");
+        String result = service.compare("New York", "Chicago");
         assertTrue(result.contains("Chicago has a warmer temperature"));
     }
 
@@ -112,7 +106,7 @@ class WeatherServiceTest {
     }
 
     @Test
-    void strongestWindEmpty(){
+    void strongestWindProviderFail(){
         WeatherService empty = new WeatherService(new FixedWeatherProvider(List.of()));
         assertThrows(RuntimeException.class,
                 () -> empty.strongestWind());
