@@ -28,11 +28,7 @@ class WeatherServiceTest {
         service = new WeatherService(provider);
     }
 
-//    @Test
-//    void getCurrentTest() {
-//        Location test = new Location("Chicago", "41.85", "-87.65");
-//        WeatherData weather = new WeatherData(test, 50.0, 56.0, 40.0, 5.0);
-//    }
+
     @Test
     void getLocationTest(){
         assertEquals(3, service.getLocations().size());
