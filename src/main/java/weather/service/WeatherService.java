@@ -28,7 +28,6 @@ public class WeatherService {
             }
         }
         return null;
-        //throw new IllegalArgumentException("Error Unknown Location: " + city);
     }
 
     public WeatherData getCurrent(String city){
