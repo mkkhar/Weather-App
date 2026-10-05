@@ -1,6 +1,6 @@
 package weather;
 
-//import weather.cli.WeatherCLI;
+import weather.cli.WeatherCLI;
 import weather.model.Location;
 import weather.model.WeatherData;
 import weather.provider.OpenMeteoWeatherProvider;
