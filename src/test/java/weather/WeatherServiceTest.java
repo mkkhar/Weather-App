@@ -45,8 +45,7 @@ class WeatherServiceTest {
 
     @Test
     void findLocationsUnknown(){
-        assertThrows(IllegalArgumentException.class,
-                () -> service.findLocation("NonexistingCity"));
+        assertNull(service.findLocation("NonesistingCity"));
     }
 
     @Test
