@@ -26,14 +26,21 @@ public class WeatherService {
             if(loc.city().equals(city)){
                 return loc;
             }
-
         }
-        throw new IllegalArgumentException("Error Unknown Location: " + city);
+        return null;
+        //throw new IllegalArgumentException("Error Unknown Location: " + city);
     }
 
     public WeatherData getCurrent(String city){
         Location location = findLocation(city);
+        if (location == null) {
+            throw new IllegalArgumentException("Error Unknown Location: " + city);
+        }
         return provider.getCurrentWeather(location);
+    }
+
+    public List<Location> getAllLocations() {
+        return this.locations;
     }
 
     public WeatherData strongestWind(){
@@ -51,9 +58,9 @@ public class WeatherService {
         WeatherData data = getCurrent(city);
         return "The temperature in " + data.location().city() + " is "
                 + data.tempF() + " °F, but feels like "
-                + data.apparentTempF() + " °F. The humidity is "
+                + data.apparentTempF() + " °F.\nThe humidity is "
                 + data.humidityPercent() + " % and the wind speed is "
-                + data.windSpeed() + " mph. Make sure to dress accordingly!";
+                + data.windSpeed() + " mph.\nMake sure to dress accordingly!";
     }
 
     public String compare(String cityA, String cityB){
@@ -71,9 +78,9 @@ public class WeatherService {
 
         return "The temperature in " + a.location().city() + " is " + a.tempF() + " °F with "
                 + a.humidityPercent() + "% humidity and wind at "
-                + a.windSpeed() + " mph. "
+                + a.windSpeed() + " mph.\n"
                 + "The temperature in " + b.location().city() + " is " + b.tempF() + " °F with "
                 + b.humidityPercent() + "% humidity and wind at "
-                + b.windSpeed() + " mph. " + tempWarm;
+                + b.windSpeed() + " mph.\n" + tempWarm;
     }
 }
