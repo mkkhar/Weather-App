@@ -10,7 +10,7 @@ import java.util.Scanner;
 
 public class WeatherCLI {
 
-    private WeatherService data;
+    private final WeatherService data;
 
     public WeatherCLI(WeatherService servicedata) {
         this.data = servicedata;
