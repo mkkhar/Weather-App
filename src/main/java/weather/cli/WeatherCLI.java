@@ -89,7 +89,7 @@ public class WeatherCLI {
                 throw new IllegalArgumentException("Error: Input incorrect location");
             }
             WeatherData currData = this.data.getCurrent(city);
-            System.out.printf("%s%nCurrent temperature: %s%Feels like: %s%nHumidity Percent: %s%n", currData.location().city(), currData.tempF(), currData.apparentTempF(), currData.humidityPercent());
+            System.out.printf("%s%nCurrent temperature: %s%nFeels like: %s%nHumidity Percent: %s%n", currData.location().city(), currData.tempF(), currData.apparentTempF(), currData.humidityPercent());
 
         } catch (Exception e) {
             System.out.println(e);
