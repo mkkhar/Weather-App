@@ -156,8 +156,6 @@ and the results come out the same.
 methods such as 'location.city()' and 'data.tempF()' automatically so the model classes stay one or two
 lines, making it easier to read and the service and tests use those accessors as well.
 
-[Mika add any other Java 25 features you used in the CLI and explain where they helped]
-
 ## Additional Feature
 
 **Strongest wind.** 'WeatherService.strongestWind()' asks the provider for the weather at the known locations and
